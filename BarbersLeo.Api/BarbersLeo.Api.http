@@ -1,0 +1,14 @@
+@BarbersLeo.Api_HostAddress = http://localhost:5088
+
+POST {{BarbersLeo.Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "correo": "recepcion@barbersleo.pe",
+  "clave": "Salon2026!"
+}
+
+###
+
+GET {{BarbersLeo.Api_HostAddress}}/api/citas
+Authorization: Bearer {{token}}

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="BarbersLeo.Api/BarbersLeo.Api.csproj" />
+  <Project Path="BarbersLeo.Datos/BarbersLeo.Datos.csproj" />
+  <Project Path="BarbersLeo.Entidades/BarbersLeo.Entidades.csproj" />
+  <Project Path="BarbersLeo.Negocio/BarbersLeo.Negocio.csproj" />
+</Solution>
