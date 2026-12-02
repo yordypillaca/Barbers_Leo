@@ -237,11 +237,20 @@ export default function Citas({ rol, servicioInicial, servicioNombre, onServicio
                 <strong>{dinero(cita.precio)}</strong>
               </div>
               <div className="fila-acciones">
-                {editable && <button type="button" onClick={() => accion("editar", cita.id)}>Editar</button>}
-                {recepcion && cita.pago === "Pendiente" && cita.estado !== "No asistió" && <button type="button" onClick={() => accion("pagar", cita.id)}>Cobrar</button>}
-                {editable && <button type="button" className="secundario" onClick={() => accion("eliminar", cita.id)}>Eliminar</button>}
-                {rol === "Estilista" && cita.estado === "Reservada" && <button type="button" onClick={() => accion("atender", cita.id)}>Atender</button>}
-                {puedeFaltar && <button type="button" className="secundario" onClick={() => accion("faltar", cita.id)}>No asistió</button>}
+                {editable
+                  ? <button type="button" onClick={() => accion("editar", cita.id)}>Editar</button>
+                  : rol === "Estilista" && cita.estado === "Reservada"
+                    ? <button type="button" onClick={() => accion("atender", cita.id)}>Atender</button>
+                    : <span />}
+                {recepcion && cita.pago === "Pendiente" && cita.estado !== "No asistió"
+                  ? <button type="button" onClick={() => accion("pagar", cita.id)}>Cobrar</button>
+                  : <span />}
+                {editable
+                  ? <button type="button" className="secundario" onClick={() => accion("eliminar", cita.id)}>Eliminar</button>
+                  : <span />}
+                {puedeFaltar
+                  ? <button type="button" className="secundario" onClick={() => accion("faltar", cita.id)}>No asistió</button>
+                  : <span />}
               </div>
             </article>
           );
